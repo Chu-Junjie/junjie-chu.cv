@@ -1,10 +1,14 @@
-/* Rendering is progressive enhancement: index.html also contains the Chinese content. */
+/* Public Chinese content is also available in index.html without JavaScript. */
 const UI = {
   skip:['跳至正文','Skip to content'], moreContact:['更多联系方式','More contact details'],
   profileKicker:['软件开发 · 数据分析 · 项目协作','Software Development · Data Analysis · Project Collaboration'], highlights:['精选项目','Featured projects'],
   heroEyebrow:['个人简介 / 2027 届','PROFESSIONAL PROFILE / CLASS OF 2027'], viewCapstone:['查看毕业项目','View capstone'], primaryPreview:['预览个人简历','Preview résumé'], primaryDownload:['下载个人简历','Download résumé'],
   graduatePreview:['毕业后预览 · 模拟 2027 年 2 月','Graduation preview · February 2027 scenario'], exitPreview:['返回公开页','Return to public view'],
-  personal:['关于我','ABOUT ME'], guardian:['守护者','Defender'],
+  personal:['关于我','ABOUT ME'],
+  personalPassword:['请输入密码查看此部分','Enter the password to view this section'],
+  unlock:['解锁','Unlock'], unlocking:['验证中…','Checking…'], lock:['重新锁定','Lock again'],
+  wrongPassword:['密码错误，请重新输入。','Incorrect password. Please try again.'],
+  unlockUnavailable:['请使用新版浏览器，通过 HTTPS 或本地文件打开简历。','Use a current browser and open the résumé over HTTPS or as a local file.'],
   projects:['作品集','Portfolio'],
   experience:['工作经历','Work experience'], viewDetails:['查看详情','View details'], hideDetails:['收起详情','Hide details'],
   companyWebsite:['访问 {name} 官网','Visit the {name} website'],
@@ -188,6 +192,95 @@ function renderContacts(){
     element.textContent=t(contact);
   });
 }
+const personalForm=$('personal-form');
+const personalPassword=$('personal-password');
+let personalData=null;
+let personalError='';
+let pendingUnlock=null;
+
+async function decryptPersonal(password){
+  const {salt,iterations,iv,ciphertext}=DATA.personal;
+  const bytes=base64=>Uint8Array.from(atob(base64),char=>char.charCodeAt(0));
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey(
+    {name:'PBKDF2',hash:'SHA-256',salt:bytes(salt),iterations},
+    material,{name:'AES-GCM',length:256},false,['decrypt']
+  );
+  const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,bytes(ciphertext));
+  return JSON.parse(new TextDecoder().decode(plaintext));
+}
+
+function renderPersonal(){
+  const content=$('personal-content');
+  personalForm.hidden=!!personalData;
+  $('personal-lock').hidden=!personalData;
+  personalPassword.readOnly=!!pendingUnlock;
+  $('personal-submit').disabled=!!pendingUnlock;
+  $('personal-submit').textContent=ui(pendingUnlock?'unlocking':'unlock');
+  $('personal-error').textContent=personalError?ui(personalError):'';
+  personalPassword.setAttribute('aria-invalid',String(personalError==='wrongPassword'));
+  if(!personalData){
+    content.replaceChildren();
+    return;
+  }
+  const {paragraphs,projects,mbti,illustration,caption}=personalData;
+  content.innerHTML=`<div class="personal-layout">
+    <div class="personal-intro">
+      <div class="personal-story" id="personal-story">${paragraphs.map(p=>`<p>${tx(p)}</p>`).join('')}</div>
+      <figure class="guardian-card">
+        <img src="data:image/svg+xml;base64,${illustration}" width="160" height="160" alt="">
+        <figcaption><strong id="personal-type">${escapeHTML(mbti)}</strong><span>${tx(caption)}</span></figcaption>
+      </figure>
+    </div>
+    <div id="personal-projects">${projects.map(p=>`<article class="personal-project">
+      <h3>${tx(p.title)}</h3><p>${tx(p.body)}</p>
+      <a class="text-link" href="${escapeHTML(p.url)}" target="_blank" rel="noopener" aria-label="${tx(p.label)} · ${tx(p.title)}">${tx(p.label)} <span aria-hidden="true">↗</span></a>
+    </article>`).join('')}</div>
+  </div>`;
+}
+
+personalForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(pendingUnlock||personalData)return;
+  if(!window.crypto?.subtle){
+    personalError='unlockUnavailable';
+    renderPersonal();
+    return;
+  }
+  const attempt=decryptPersonal(personalPassword.value);
+  pendingUnlock=attempt;
+  personalPassword.value='';
+  personalError='';
+  renderPersonal();
+  try{
+    const data=await attempt;
+    if(pendingUnlock===attempt)personalData=data;
+  }catch{
+    if(pendingUnlock===attempt)personalError='wrongPassword';
+  }
+  // Navigating away while deriving the key must leave the cached page locked.
+  if(pendingUnlock!==attempt)return;
+  pendingUnlock=null;
+  renderPersonal();
+  if(personalData)focusDestination($('personal-h'));
+  else personalPassword.focus();
+});
+personalPassword.addEventListener('input',()=>{
+  if(personalError){personalError='';renderPersonal()}
+});
+function lockPersonal(){
+  pendingUnlock=null;
+  personalData=null;
+  personalError='';
+  personalPassword.value='';
+  renderPersonal();
+}
+$('personal-lock').addEventListener('click',()=>{
+  lockPersonal();
+  personalPassword.focus();
+});
+window.addEventListener('pagehide',lockPersonal);
+
 function render(){
   const preview=new URLSearchParams(location.search).get('preview')==='graduate'&&!DATA.graduation.confirmed;
   const graduated=preview||DATA.graduation.confirmed;
@@ -207,12 +300,7 @@ function render(){
   const publicUrl=new URL(location.href);
   publicUrl.searchParams.delete('preview');
   $('exit-graduate-preview').setAttribute('href',(publicUrl.pathname.split('/').at(-1)||'./')+publicUrl.search+publicUrl.hash);
-  $('personal-type').textContent=DATA.personal.mbti;
-  $('personal-story').innerHTML=DATA.personal.paragraphs.map(p=>`<p>${tx(p)}</p>`).join('');
-  $('personal-projects').innerHTML=DATA.personal.projects.map(p=>`<article class="personal-project">
-    <h3>${tx(p.title)}</h3><p>${tx(p.body)}</p>
-    <a class="text-link" href="${escapeHTML(p.url)}" target="_blank" rel="noopener" aria-label="${tx(p.label)} · ${tx(p.title)}">${tx(p.label)} <span aria-hidden="true">↗</span></a>
-  </article>`).join('');
+  renderPersonal();
   $('lang-toggle').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换为中文');
   $('lang-toggle').setAttribute('aria-pressed',String(lang==='en'));
   $('side-nav').setAttribute('aria-label',lang==='zh'?'页面导航':'Page navigation');
