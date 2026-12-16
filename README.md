@@ -10,8 +10,8 @@
 - `style.css`：桌面、手机、详细网页打印。
 - `motion.js`：可选克制动效，支持减少动态效果设置。
 - `assets/portrait-224.webp`、`portrait-336.webp`：原比例网页副本，约6.7/12.9KB；`photo.png` 原图保留。
-- `assets/resumes/` 仅用于本地生成预览，原始 PDF 和 Word 不随网站发布。
-- `assets/resume-previews/`、`assets/certificate-previews/`：由网站现有 PDF 生成的一页预览图。替换 PDF 后，在已安装 Poppler 的环境运行 `./scripts/render-pdf-previews.ps1` 更新预览。
+- `assets/resume-previews/` 仅保留中英文简历的 JPG 预览图。更新简历时直接替换对应图片，无需在项目内保存 PDF 或 Word 原件。
+- `assets/certificate-previews/` 保存证书预览图。替换证书 PDF 后，可在已安装 Poppler 的环境运行 `./scripts/render-pdf-previews.ps1` 更新预览。
 - `assets/certificates/`：证书、奖项和 JCU 导师推荐信 PDF。推荐信按原件标明研究生申请用途。
 - `assets/project-logos/`：SG-Navi 与 ScamWise Campus 使用原项目标志，其余六枚图标为作品集设计。
 - `assets/evidence/`：原始项目截图、ERD、SQL 查询与榜单证据。
