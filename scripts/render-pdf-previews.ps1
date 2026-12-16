@@ -1,7 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $sources = @(
-  @{ Source = 'assets/resumes'; Previews = 'assets/resume-previews' }
   @{ Source = 'assets/certificates'; Previews = 'assets/certificate-previews' }
 )
 

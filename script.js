@@ -2,7 +2,7 @@
 const UI = {
   skip:['跳至正文','Skip to content'], moreContact:['更多联系方式','More contact details'],
   profileKicker:['软件开发 · 数据分析 · 项目协作','Software Development · Data Analysis · Project Collaboration'], highlights:['精选项目','Featured projects'],
-  heroEyebrow:['个人简介 / 2027 届','PROFESSIONAL PROFILE / CLASS OF 2027'], viewCapstone:['查看毕业项目','View capstone'], primaryPreview:['预览个人简历','Preview résumé'],
+  heroEyebrow:['个人简介 / 2027 届','PROFESSIONAL PROFILE / CLASS OF 2027'], viewCapstone:['查看毕业项目','View capstone'],
   graduatePreview:['毕业后预览 · 模拟 2027 年 2 月','Graduation preview · February 2027 scenario'], exitPreview:['返回公开页','Return to public view'],
   personal:['关于我','ABOUT ME'],
   personalPassword:['请输入密码查看此部分','Enter the password to view this section'],
@@ -19,8 +19,8 @@ const UI = {
   skillRelated:['相关经历与项目','Related experience & projects'], skillEvidence:['公开证据','Public evidence'],
   skillProject:['查看相关项目','View related project'],
   skillWork:['查看相关经历','View related experience'], skillEducation:['查看教育背景','View education'],
-  contactTitle:['联系方式','Contact details'], contactDomestic:['国内','China'], contactInternational:['国外 · 新加坡','International · Singapore'], roleResumes:['简历预览','Résumé previews'], resumePreview:['预览','Preview'],
-  resumeLanguage:['简历语言','Résumé language'], downloadPdf:['下载 PDF','Download PDF'], closeDialog:['关闭弹窗','Close dialog'],
+  contactTitle:['联系方式','Contact details'], contactDomestic:['国内','China'], contactInternational:['国外 · 新加坡','International · Singapore'], certificatePreview:['预览','Preview'],
+  downloadPdf:['下载 PDF','Download PDF'], closeDialog:['关闭弹窗','Close dialog'],
   zoomIn:['放大','Zoom in'], zoomOut:['缩小','Zoom out'],
   previewUnavailable:['预览暂不可用，请稍后重试。','Preview unavailable. Please try again later.'], backTop:['回到顶部 ↑','Back to top ↑'],
   problem:['项目目标','The problem'], contribution:['我的贡献','My contribution'], delivery:['实现与交付','Implementation & delivery'], decision:['关键决策','Key decisions'], validation:['验证与结果','Validation & results'], details:['工程方法、验证与复盘','Methods, validation & reflection'], code:['代码仓库 ↗','Source code ↗'], original:['查看原图','View original'], case:['查看项目 →','View project →'], lesson:['复盘与后续改进','Reflection & next steps'], directory:['项目目录','Project directory']
@@ -154,19 +154,9 @@ function renderCertificates(){
     <a class="certificate-link" href="${certificatePdf(p)}" data-certificate="${p.file}" target="_blank" rel="noopener">
       <h4>${tx(p.title)}</h4>
       <span class="certificate-issuer">${tx(p.issuer)}</span>
-      <span class="card-action">${ui('resumePreview')} <span aria-hidden="true">›</span></span>
+      <span class="card-action">${ui('certificatePreview')} <span aria-hidden="true">›</span></span>
     </a>
   </article>`).join('');
-}
-const resumeStem=(resume,language)=>resume.file+(language==='en'?'-en':'');
-const resumeImage=(resume,language)=>`assets/resume-previews/${resumeStem(resume,language)}.jpg`;
-function renderDownloads(){
-  $('downloads-list').innerHTML=DATA.resumes.map(p=>`<article class="resume-option">
-    <h4>${tx(p)}</h4>
-    <a class="resume-preview" href="${resumeImage(p,lang)}" data-resume="${p.file}" target="_blank" rel="noopener" aria-label="${ui('resumePreview')} · ${tx(p)}">${ui('resumePreview')} <span aria-hidden="true">↗</span></a>
-  </article>`).join('');
-  const software=DATA.resumes.find(p=>p.file==='software-development');
-  $('primary-preview').href=resumeImage(software,lang);
 }
 function renderContacts(){
   const contacts=new Map(DATA.contact.map(p=>[p.key,p]));
@@ -312,13 +302,13 @@ function render(){
     </div></article>`;
   }).join('');
   renderSkills();
-  renderCertificates(); renderDownloads(); renderContacts();
+  renderCertificates(); renderContacts();
   document.dispatchEvent(new Event('portfolio:render'));
 }
 function setLang(next){
   if(dialog.open)dialog.close();
   const guide=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+1;
-  const readingTarget=scrollY>guide?[...document.querySelectorAll('.section, .project, #downloads')]
+  const readingTarget=scrollY>guide?[...document.querySelectorAll('.section, .project')]
     .filter(element=>element.getBoundingClientRect().top<=guide).at(-1):null;
   const rect=readingTarget?.getBoundingClientRect();
   const progress=rect?.height?Math.min(1,Math.max(0,(guide-rect.top)/rect.height)):0;
@@ -422,7 +412,7 @@ function openPdfPreview(title,label,trigger,description){
   preview.className='pdf-preview';
   preview.tabIndex=0;
   preview.setAttribute('role','region');
-  preview.setAttribute('aria-label',`${ui('resumePreview')} · ${title}`);
+  preview.setAttribute('aria-label',`${ui('certificatePreview')} · ${title}`);
   const page=document.createElement('div');
   page.className='pdf-page';
   const image=document.createElement('img');
@@ -512,22 +502,6 @@ function showCertificate(certificate,trigger){
   const preview=openPdfPreview(title,ui('leadership'),trigger,t(certificate.body));
   if(!preview)return false;
   preview.update(`assets/certificate-previews/${certificate.file}.jpg`,title,certificatePdf(certificate),`${certificate.file}.pdf`);
-  return true;
-}
-function showResume(resume,trigger){
-  const preview=openPdfPreview(t(resume),ui('roleResumes'),trigger);
-  if(!preview)return false;
-  const language=document.createElement('select');
-  language.setAttribute('aria-label',ui('resumeLanguage'));
-  language.append(new Option('中文','zh'),new Option('English','en'));
-  language.value=lang;
-  function updatePreview(){
-    const selected=language.value;
-    preview.update(resumeImage(resume,selected),`${ui('resumePreview')} · ${t(resume)} · ${language.selectedOptions[0].textContent}`);
-  }
-  language.addEventListener('change',updatePreview);
-  preview.zoom.before(language);
-  updatePreview();
   return true;
 }
 dialogClose.addEventListener('click',()=>dialog.close());
@@ -636,9 +610,6 @@ document.addEventListener('click',event=>{
     const skillLink=event.target.closest?.('[data-skill]');
     const skill=skillLink&&skillsById.get(skillLink.dataset.skill);
     if(skill&&showSkill(skill,skillLink)){event.preventDefault();return}
-    const preview=event.target.closest?.('[data-resume]');
-    const resume=preview&&DATA.resumes.find(item=>item.file===preview.dataset.resume);
-    if(resume&&showResume(resume,preview)){event.preventDefault();return}
     const certificateLink=event.target.closest?.('[data-certificate]');
     const certificate=certificateLink&&DATA.leadership.find(item=>item.file===certificateLink.dataset.certificate);
     if(certificate&&showCertificate(certificate,certificateLink)){event.preventDefault();return}
