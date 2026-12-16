@@ -2,7 +2,7 @@
 const UI = {
   skip:['跳至正文','Skip to content'], moreContact:['更多联系方式','More contact details'],
   profileKicker:['软件开发 · 数据分析 · 项目协作','Software Development · Data Analysis · Project Collaboration'], highlights:['精选项目','Featured projects'],
-  heroEyebrow:['个人简介 / 2027 届','PROFESSIONAL PROFILE / CLASS OF 2027'], viewCapstone:['查看毕业项目','View capstone'], primaryPreview:['预览个人简历','Preview résumé'], primaryDownload:['下载个人简历','Download résumé'],
+  heroEyebrow:['个人简介 / 2027 届','PROFESSIONAL PROFILE / CLASS OF 2027'], viewCapstone:['查看毕业项目','View capstone'], primaryPreview:['预览个人简历','Preview résumé'],
   graduatePreview:['毕业后预览 · 模拟 2027 年 2 月','Graduation preview · February 2027 scenario'], exitPreview:['返回公开页','Return to public view'],
   personal:['关于我','ABOUT ME'],
   personalPassword:['请输入密码查看此部分','Enter the password to view this section'],
@@ -19,10 +19,10 @@ const UI = {
   skillRelated:['相关经历与项目','Related experience & projects'], skillEvidence:['公开证据','Public evidence'],
   skillProject:['查看相关项目','View related project'],
   skillWork:['查看相关经历','View related experience'], skillEducation:['查看教育背景','View education'],
-  contactTitle:['联系方式','Contact details'], contactDomestic:['国内','China'], contactInternational:['国外 · 新加坡','International · Singapore'], roleResumes:['简历下载','Résumé downloads'], resumePreview:['预览','Preview'],
-  resumeLanguage:['简历语言','Résumé language'], downloadPdf:['下载 PDF','Download PDF'], downloadWord:['下载 Word','Download Word'], closeDialog:['关闭弹窗','Close dialog'],
+  contactTitle:['联系方式','Contact details'], contactDomestic:['国内','China'], contactInternational:['国外 · 新加坡','International · Singapore'], roleResumes:['简历预览','Résumé previews'], resumePreview:['预览','Preview'],
+  resumeLanguage:['简历语言','Résumé language'], downloadPdf:['下载 PDF','Download PDF'], closeDialog:['关闭弹窗','Close dialog'],
   zoomIn:['放大','Zoom in'], zoomOut:['缩小','Zoom out'],
-  previewUnavailable:['预览暂不可用，请下载 PDF 查看。','Preview unavailable. Download the PDF to view it.'], backTop:['回到顶部 ↑','Back to top ↑'],
+  previewUnavailable:['预览暂不可用，请稍后重试。','Preview unavailable. Please try again later.'], backTop:['回到顶部 ↑','Back to top ↑'],
   problem:['项目目标','The problem'], contribution:['我的贡献','My contribution'], delivery:['实现与交付','Implementation & delivery'], decision:['关键决策','Key decisions'], validation:['验证与结果','Validation & results'], details:['工程方法、验证与复盘','Methods, validation & reflection'], code:['代码仓库 ↗','Source code ↗'], original:['查看原图','View original'], case:['查看项目 →','View project →'], lesson:['复盘与后续改进','Reflection & next steps'], directory:['项目目录','Project directory']
 };
 const MOBILE_NAV = {about:['概览','Intro'],projects:['项目','Projects'],experience:['经历','Work'],education:['背景','Study'],skills:['技能','Skills'],personal:['关于我','About'],resources:['联系','Contact']};
@@ -159,24 +159,14 @@ function renderCertificates(){
   </article>`).join('');
 }
 const resumeStem=(resume,language)=>resume.file+(language==='en'?'-en':'');
-const resumePdf=(resume,language)=>`assets/resumes/${resumeStem(resume,language)}.pdf`;
-const resumeFilename=(resume,language,extension='pdf')=>language==='en'
-  ? `Junjie_Chu_${resume.en.replaceAll(' ','_')}_EN.${extension}`
-  : `褚俊杰_${resume.zh}.${extension}`;
+const resumeImage=(resume,language)=>`assets/resume-previews/${resumeStem(resume,language)}.jpg`;
 function renderDownloads(){
   $('downloads-list').innerHTML=DATA.resumes.map(p=>`<article class="resume-option">
     <h4>${tx(p)}</h4>
-    <a class="resume-preview" href="${resumePdf(p,lang)}" data-resume="${p.file}" target="_blank" rel="noopener" aria-label="${ui('resumePreview')} · ${tx(p)}">${ui('resumePreview')} <span aria-hidden="true">↗</span></a>
-    <div class="resume-fallback">
-      <a href="${resumePdf(p,'zh')}" download="${escapeHTML(resumeFilename(p,'zh'))}">中文 PDF</a>
-      <a href="${resumePdf(p,'en')}" download="${escapeHTML(resumeFilename(p,'en'))}">English PDF</a>
-      <a href="assets/resumes/${p.file}.docx" download="${escapeHTML(resumeFilename(p,'zh','docx'))}">Word</a>
-    </div>
+    <a class="resume-preview" href="${resumeImage(p,lang)}" data-resume="${p.file}" target="_blank" rel="noopener" aria-label="${ui('resumePreview')} · ${tx(p)}">${ui('resumePreview')} <span aria-hidden="true">↗</span></a>
   </article>`).join('');
   const software=DATA.resumes.find(p=>p.file==='software-development');
-  $('primary-preview').href=resumePdf(software,lang);
-  $('primary-download').href=resumePdf(software,lang);
-  $('primary-download').download=resumeFilename(software,lang);
+  $('primary-preview').href=resumeImage(software,lang);
 }
 function renderContacts(){
   const contacts=new Map(DATA.contact.map(p=>[p.key,p]));
@@ -495,10 +485,7 @@ function openPdfPreview(title,label,trigger,description){
     unavailable.hidden=false;
     updateZoomButtons();
   });
-  const pdf=document.createElement('a');
-  pdf.className='button';
-  pdf.textContent=ui('downloadPdf');
-  dialogActions.append(pdf,zoom);
+  dialogActions.append(zoom);
   dialogActions.hidden=false;
   function update(imageUrl,imageLabel,pdfUrl,filename){
     image.hidden=true;
@@ -509,10 +496,16 @@ function openPdfPreview(title,label,trigger,description){
     updateZoomButtons();
     image.alt=imageLabel;
     image.src=imageUrl;
-    pdf.href=pdfUrl;
-    pdf.download=filename;
+    if(pdfUrl){
+      const pdf=document.createElement('a');
+      pdf.className='button';
+      pdf.textContent=ui('downloadPdf');
+      pdf.href=pdfUrl;
+      pdf.download=filename;
+      zoom.before(pdf);
+    }
   }
-  return {update,pdf,zoom};
+  return {update,zoom};
 }
 function showCertificate(certificate,trigger){
   const title=t(certificate.title);
@@ -528,19 +521,12 @@ function showResume(resume,trigger){
   language.setAttribute('aria-label',ui('resumeLanguage'));
   language.append(new Option('中文','zh'),new Option('English','en'));
   language.value=lang;
-  const word=document.createElement('a');
-  word.className='text-link';
-  word.textContent=ui('downloadWord');
-  word.href=`assets/resumes/${resume.file}.docx`;
-  word.download=resumeFilename(resume,'zh','docx');
   function updatePreview(){
     const selected=language.value;
-    preview.update(`assets/resume-previews/${resumeStem(resume,selected)}.jpg`,`${ui('resumePreview')} · ${t(resume)} · ${language.selectedOptions[0].textContent}`,resumePdf(resume,selected),resumeFilename(resume,selected));
-    word.hidden=selected!=='zh';
+    preview.update(resumeImage(resume,selected),`${ui('resumePreview')} · ${t(resume)} · ${language.selectedOptions[0].textContent}`);
   }
   language.addEventListener('change',updatePreview);
-  preview.pdf.before(language);
-  preview.zoom.before(word);
+  preview.zoom.before(language);
   updatePreview();
   return true;
 }

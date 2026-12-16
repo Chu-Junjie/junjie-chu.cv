@@ -254,8 +254,6 @@ summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
 #downloads-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
 .resume-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; min-width: 0; padding: 2px 12px; border: 1px solid var(--line); border-radius: 5px; background: white; }
 .resume-option h4 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
-.resume-fallback { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 16px; }
-.dialog-ready .resume-fallback { display: none; }
 #downloads-list a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--accent); font-size: 13px; }
 .resume-preview { text-decoration: none; font-weight: 600; }
 .resume-preview:hover { text-decoration: underline; }
@@ -483,7 +481,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; padding:
   .primary-contact a { min-height: 0; }
   .primary-contact a[href^="mailto:"] { font-size: 0; }
   .primary-contact a[href^="mailto:"]::after { content: "2903442978@qq.com"; font-size: 9pt; }
-  .mobile-navigation, .more-contact, .nav, .lang-toggle, .hero-actions, .hero-highlights, .detail-dialog, .skip-link, .project-gallery, .evidence-gallery, #primary-download, .resume-downloads, footer, #reading-progress { display: none !important; }
+  .mobile-navigation, .more-contact, .nav, .lang-toggle, .hero-actions, .hero-highlights, .detail-dialog, .skip-link, .project-gallery, .evidence-gallery, .resume-downloads, footer, #reading-progress { display: none !important; }
   .main { padding: 0; }
   .section { margin-bottom: 22px; }
   .hero { padding-bottom: 12px; }

@@ -1,6 +1,6 @@
 # Junjie Chu — 通用个人作品与经历
 
-纯静态中英文网站。网页完整保留项目目标、个人贡献、实现、方法、验证、复盘和原始证据；六个简历版本各提供一页中英文 PDF，中文版另附可编辑 Word。
+纯静态中英文网站。网页完整保留项目目标、个人贡献、实现、方法、验证、复盘和原始证据；六个简历版本均提供中英文图片预览。
 
 ## 维护
 
@@ -10,7 +10,7 @@
 - `style.css`：桌面、手机、详细网页打印。
 - `motion.js`：可选克制动效，支持减少动态效果设置。
 - `assets/portrait-224.webp`、`portrait-336.webp`：原比例网页副本，约6.7/12.9KB；`photo.png` 原图保留。
-- `assets/resumes/`：六个版本的中英文 PDF，以及中文 Word。英文 PDF 使用对应文件名的 `-en.pdf` 后缀。
+- `assets/resumes/` 仅用于本地生成预览，原始 PDF 和 Word 不随网站发布。
 - `assets/resume-previews/`、`assets/certificate-previews/`：由网站现有 PDF 生成的一页预览图。替换 PDF 后，在已安装 Poppler 的环境运行 `./scripts/render-pdf-previews.ps1` 更新预览。
 - `assets/certificates/`：证书、奖项和 JCU 导师推荐信 PDF。推荐信按原件标明研究生申请用途。
 - `assets/project-logos/`：SG-Navi 与 ScamWise Campus 使用原项目标志，其余六枚图标为作品集设计。
@@ -28,7 +28,7 @@
 
 该部分的双语正文、链接和插画保存在 `data.js` 的 `DATA.personal` 中。使用 PBKDF2-SHA256 从 UTF-8 密码和随机盐派生 256 位密钥，以 AES-GCM 加密 JSON。盐、IV 和附带 16 字节认证标签的密文使用 Base64 编码。更新内容或换密码时应生成新的随机盐和 IV，勿将密码和解密后的文件放入发布目录。静态网页无法限制离线猜测，旧版本及 Git 历史中的内容也不会随之加密。
 公开页教育栏列出学校、专业及学习时间；`?preview=graduate` 是有明显标识的毕业后页面预览，`?preview=graduate&lang=en` 为英文。实际取得学位后，核对授予年月、将 `DATA.graduation.confirmed` 设为 `true`，再运行静态同步并发布。
-首屏的“预览个人简历”和联系方式旁的“下载个人简历”按当前语言使用软件开发版（`software-development.pdf` 或 `software-development-en.pdf`）。证书和简历预览默认显示完整一页，可使用两个放大镜逐级缩放并下载原始 PDF。简历预览还支持切换语言，中文另可下载 Word。无 JavaScript 时，项目和经历可在页面内展开，证书和简历可直接打开。
+首屏默认预览软件开发版简历。六个版本均支持切换语言和缩放，仅证书提供 PDF 下载。
 首页使用通用个人简介；主邮箱为 QQ，Gmail 为备用。证书区保留学历、职业培训、竞赛及校园服务认可的具体类别，未知颁发日期不补写。
 
 ## 稳定项目链接
@@ -45,7 +45,7 @@
 | 实际 SQL 与结果分析 | `#library-sql` |
 | 测试细节 | `#scamwise-quality` |
 | 生活 | `#personal` |
-| 下载 | `#downloads` |
+| 简历预览 | `#downloads` |
 
 基址为 `https://chu-junjie.github.io/junjie-chu.cv/`。英文在锚点前加 `?lang=en`。
 旧的 `#skills`、`#leadership` 仍可定位；语言切换保留项目展开状态。
@@ -74,4 +74,4 @@ Python、ONNX Runtime 和 Excel 分别使用 [Python Software Foundation](https:
 - SG-Navi 的四张手机流程截图由用户提供，顺序为问题输入、事实确认、材料准备及后续选项。Basilos 实习期间为 2026.07–2026.12，AI 平台名为 Tyrion.ai，调研与测试工具来自用户确认。
 - 网页中英文均以QQ为主邮箱、Gmail为备用。六份对应英文PDF由当前中文简历翻译并逐页检查；中文原件、外部ZIP和源材料未覆盖。
 
-发布须包含 `data.js`、`motion.js`、全部 `assets`。原始材料、临时脚本及QA截图保存在任务临时目录，不随网站发布。
+发布须包含 `data.js`、`motion.js`、除本地原件目录外的 `assets`。原始材料、临时脚本及QA截图保存在任务临时目录，不随网站发布。
