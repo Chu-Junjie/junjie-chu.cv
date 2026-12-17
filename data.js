@@ -171,22 +171,49 @@ const DATA = {
     { "id": "data", "zh": "数据与云", "en": "Data & Cloud" },
     { "id": "tools", "zh": "测试与工具", "en": "Testing & Tools" }
   ],
-  "featuredSkills": ["python", "kotlin", "sql", "pytorch", "postgresql", "githubactions"],
+  "featuredSkills": ["python", "rag", "onnxruntime", "fastapi", "flask", "pytorch"],
   "skillCatalog": [
     {
       "id": "python", "name": "Python", "logo": "python", "category": "ai",
-      "use": { "zh": "推理连接器、检索接口与模型实验", "en": "Inference connectors, retrieval APIs and model experiments" },
+      "use": { "zh": "图像处理、检索排序与模型训练", "en": "Image processing, retrieval and model training" },
       "detail": {
-        "zh": "在 Basilos 用 Python 和 ONNX Runtime 封装 InsightFace 人脸一致性连接器。在 SG-Navi 参与检索接口开发与技术验收，在野生动物分类项目参与图像数据处理和训练实验。",
-        "en": "Packaged the InsightFace face-consistency connector with Python and ONNX Runtime at Basilos. Contributed to retrieval APIs and technical acceptance in SG-Navi, and to image preparation and training experiments in the wildlife project."
+        "zh": "我在 Basilos 用 Python 开发了人脸比对工具和图像矢量化接口。在 SG-Navi 负责段落检索和联调，也用 PyTorch 训练过野生动物分类模型。",
+        "en": "I built face matching and image tracing tools at Basilos, wrote the passage retriever for SG-Navi and trained wildlife classifiers with PyTorch."
       },
       "tools": ["ONNX Runtime", "InsightFace", "Flask", "PyTorch"],
       "references": ["work-basilos", "sg-navi", "wildlife"],
       "evidence": ["sg-navi-acceptance", "wildlife-notebook"]
     },
     {
+      "id": "rag",
+      "name": "RAG",
+      "logo": "retrieval",
+      "category": "ai",
+      "use": {
+        "zh": "从官方资料中检索并核对引用",
+        "en": "Retrieval and citation checks against official sources"
+      },
+      "detail": {
+        "zh": "我在 SG-Navi 里负责检索。把 5 个官方来源整理成 26 条段落映射，用 Python 对段落排序，根据用户确认的事实筛选原文。遇到无匹配或来源变化时，用回归测试检查系统会不会给出错误引用。",
+        "en": "For SG-Navi, I mapped 26 passages from five official sources. I ranked them in Python, filtered them against confirmed facts and tested how citations behaved when a query had no match or a source changed."
+      },
+      "tools": [
+        "Python",
+        "Flask",
+        "REST API"
+      ],
+      "references": [
+        "sg-navi"
+      ],
+      "evidence": [
+        "sg-navi-design",
+        "sg-navi-acceptance"
+      ]
+    },
+    {
       "id": "onnxruntime", "name": "ONNX Runtime", "logo": "onnxruntime", "category": "ai",
-      "use": { "zh": "人脸一致性连接器的离线推理与测试", "en": "Offline inference and testing for the face consistency connector" },
+      "use": { "zh": "在 Linux 离线运行人脸比对工具", "en": "Offline face comparison on Linux" },
+      "detail": { "zh": "把 InsightFace 部署到工作台，处理没有人脸、多人同框和临界分数等情况。用同一输入连续测试 30 次，记录端到端耗时和异常。", "en": "I deployed InsightFace on the workbench, handled missing faces, multiple faces and borderline scores, and measured end-to-end latency over 30 consecutive runs of the same input." },
       "tools": ["Python", "InsightFace", "Linux"],
       "references": ["work-basilos"]
     },
@@ -247,12 +274,14 @@ const DATA = {
     {
       "id": "flask", "name": "Flask", "logo": "flask", "category": "software",
       "use": { "zh": "检索与推荐服务的后端接口", "en": "Backend APIs for retrieval and recommendations" },
-      "tools": ["Python", "PostgreSQL"],
+      "detail": { "zh": "我在 SG-Navi 和前后端同学约定了输入、确认和检索接口，组织联调，并把 Flask 服务部署到 Render。", "en": "On SG-Navi, I worked with frontend and backend teammates on intake, confirmation and retrieval APIs, coordinated integration tests and deployed the Flask service on Render." },
+      "tools": ["Python", "PostgreSQL", "Render"],
       "references": ["sg-navi", "recommendation"], "evidence": ["sg-navi-acceptance"]
     },
     {
       "id": "fastapi", "name": "FastAPI", "logo": "fastapi", "category": "software",
-      "use": { "zh": "图像矢量化工具的本地接口", "en": "Local API for image vectorisation tools" },
+      "use": { "zh": "把 PNG 线稿转为可编辑的 SVG", "en": "APIs for converting PNG line art to editable SVG" },
+      "detail": { "zh": "我为 Potrace 和 VTracer 开发了本地 REST 接口。为了确认设计师拿到文件后能直接修改线条，我还检查了 SVG 里的描边结构、路径数量和嵌入位图。", "en": "I built local REST APIs for Potrace and VTracer. To check whether designers could actually edit the output, I inspected SVG strokes, path counts and embedded bitmaps." },
       "tools": ["Python", "Potrace", "VTracer"], "references": ["work-basilos"]
     },
     {
@@ -307,6 +336,7 @@ const DATA = {
     }
   ],
   "skillEvidence": {
+    "sg-navi-design": { "project": "sg-navi", "link": "rag/TASK13.md" },
     "sg-navi-acceptance": { "project": "sg-navi", "link": "task15-acceptance.md" },
     "wildlife-notebook": { "project": "wildlife", "link": "kaggle.com/code/" },
     "wildlife-quality": { "project": "wildlife" },
@@ -319,6 +349,10 @@ const DATA = {
     "smartseat-quality": { "project": "smartseat" }
   },
   "skills": [
+    {
+      "label": { "zh": "AI 应用开发", "en": "AI application development" },
+      "items": ["InsightFace", "SVG", "Retrieval ranking", "Citation validation", "Render", "Neon"]
+    },
     {
       "label": {
         "zh": "软件开发",
@@ -402,6 +436,8 @@ const DATA = {
         "User Story",
         "Requirements Traceability",
         "Release Management",
+        "PR review",
+        "API integration",
         "Figma",
         "Lean UX"
       ]
@@ -415,51 +451,75 @@ const DATA = {
         "en": "July–December 2026"
       },
       "title": {
-        "zh": "AI 工程师实习生",
-        "en": "AI Engineer Intern"
+        "zh": "AI 开发实习生",
+        "en": "AI Development Intern"
       },
       "org": {
-        "zh": "Basilos Pte. Ltd.｜AI 平台：Tyrion.ai｜新加坡",
-        "en": "Basilos Pte. Ltd. · AI platform: Tyrion.ai · Singapore"
+        "zh": "Basilos Pte. Ltd. · Tyrion.ai · 新加坡",
+        "en": "Basilos Pte. Ltd. · Tyrion.ai · Singapore"
       },
       "industry": { "zh": "企业 AI 软件", "en": "Enterprise AI software" },
       "website": { "name": { "zh": "Tyrion.ai", "en": "Tyrion.ai" }, "url": "https://tyrion.ai/en/", "logo": "tyrion", "logoCaption": "Basilos Pte. Ltd." },
       "summary": {
-        "zh": "独立调研并评估 5 种人脸比对方案，封装工作台连接器，整理 54 项测试记录。",
-        "en": "Independently researched and evaluated five face-matching approaches, packaged a workbench connector and documented 54 test checks."
+        "zh": "为设计师开发人脸一致性校验工具，部署到 AI 工作台。另用 FastAPI 封装图像矢量化接口，完成 99 组实验。",
+        "en": "Built and deployed a face comparison tool for designers. Wrapped image tracing tools in FastAPI and ran 99 experiments."
       },
-      "bullets": [
+      "groups": [
         {
-          "zh": "独立调研与选型：针对 AIGC 模特生成图的身份漂移，调研并对比 InsightFace、DeepFace 等 5 种方案。在包含 3 个身份的参考库中开展 1:N 开放集验证，13 张已知样本正确识别，10 张陌生样本正确拒识。",
-          "en": "Independent research and evaluation: researched and compared five approaches, including InsightFace and DeepFace, to address identity drift in generated model images. In a three-identity reference library, 1:N open-set checks correctly identified 13 known samples and rejected 10 unknown samples."
+          "heading": {
+            "zh": "服装生成图的人脸校验",
+            "en": "Face matching for fashion images"
+          },
+          "bullets": [
+            {
+              "zh": "AI 生成的服装图有时会改变模特的五官。我独立对比了 InsightFace、DeepFace 等 5 种方案。在含 3 个身份的参考库里做开放集测试，13 张已知样本全部识别正确，10 张陌生样本全部正确拒识。",
+              "en": "AI-generated fashion images sometimes changed the model’s face. I independently compared five approaches, including InsightFace and DeepFace. An open-set test with three reference identities recognised all 13 known samples and correctly rejected 10 unfamiliar faces."
+            },
+            {
+              "zh": "用 Python 和 InsightFace 的 buffalo_l 模型检测、对齐人脸并提取特征，用余弦相似度逐对比较。打包 Linux 依赖并校验模型哈希后，将 ONNX Runtime 离线推理工具部署到 Workbench。",
+              "en": "I used Python and InsightFace’s buffalo_l to detect and align faces, extract features and compare pairs by cosine similarity. I packaged Linux dependencies, verified model hashes and deployed the offline ONNX Runtime tool to Workbench."
+            },
+            {
+              "zh": "没有检测到人脸、多人同框或分数接近阈值时，工具会提示人工复核。JSON 结果包含分数、阈值和原因码。我也检查了坏图、低清和遮挡情况，把上传时拦截的图片与工具实际处理的样本分开记录。",
+              "en": "Missing faces, multiple faces and borderline scores trigger a review flag. The JSON response includes a score, threshold and reason code. I checked damaged, low-resolution and occluded images and recorded upload rejections separately from inference results."
+            },
+            {
+              "zh": "整理 54 项内部测试记录，含 23 项身份比对和 31 项场景检查。同一输入连续运行 30 次均成功，端到端耗时 P50 为 2.691 秒，P95 为 2.996 秒。另记录了首次运行异常、质量提示问题和待验证项。",
+              "en": "I documented 54 internal checks covering 23 identity comparisons and 31 scenarios. All 30 consecutive runs with the same input succeeded. End-to-end latency was 2.691 s at P50 and 2.996 s at P95. I also logged first-run errors, issues with quality warnings and outstanding checks."
+            }
+          ]
         },
         {
-          "zh": "连接器工程化：将选型结果落实为 1:1 一致性连接器，基于 buffalo_l 完成人脸检测、对齐、特征提取和余弦比对；封装 Python / ONNX Runtime 离线推理，打包 Linux 依赖、校验模型哈希并部署至 Workbench。",
-          "en": "Connector engineering: implemented a 1:1 consistency connector with buffalo_l for detection, alignment, embeddings and cosine comparison. Packaged offline Python / ONNX Runtime inference, Linux dependencies and model-hash checks for Workbench deployment."
+          "heading": {
+            "zh": "从 PNG 线稿到可编辑的 SVG",
+            "en": "Editable SVGs from PNG artwork"
+          },
+          "bullets": [
+            {
+              "zh": "设计师希望能直接改 PNG 服装稿里的线条。我用 FastAPI 为 Potrace 和 VTracer 封装本地 REST 接口，在 99 组实验中检查描边、嵌入位图、路径数量和颜色误差。AutoTrace Centerline 在 36 组黑白线稿中都生成了可编辑的 SVG 描边。另测了 60 组彩图和 3 组混合方案，复杂彩图的路径太碎，我建议先交付线稿方案。",
+              "en": "Designers needed to edit lines in PNG artwork. I built local REST APIs for Potrace and VTracer with FastAPI and checked strokes, embedded bitmaps, path counts and colour error across 99 experiments. AutoTrace Centerline produced editable SVG strokes in all 36 monochrome trials. After 60 colour and three hybrid tests, I recommended shipping line art first because complex illustrations produced fragmented paths."
+            }
+          ]
         },
         {
-          "zh": "内部测试与可靠性：整理 54 项记录（23 项身份比对、31 项场景），23 组身份比对均判定正确；同一输入连续运行 30 次均成功。端到端 P50 / P95 为 2.691 / 2.996 秒，记录首次运行异常、质量提示问题和未验证项。",
-          "en": "Internal testing: maintained 54 records comprising 23 identity comparisons and 31 scenario checks. All 23 identity comparisons were correct, and 30 consecutive runs of the same input succeeded. End-to-end P50/P95 were 2.691/2.996 seconds; logged first-run errors, quality-warning issues and unverified cases."
-        },
-        {
-          "zh": "AI 工作台调研与测试：通过 Google、Kaggle 和 GitHub 查找公开资料与实现，比较可用方案；参与工作台组件开发，使用 PyCharm 和 Codex 辅助测试。",
-          "en": "AI workbench research and testing: compared public approaches and implementations found through Google, Kaggle and GitHub, contributed to workbench components, and used PyCharm and Codex to support testing."
-        },
-        {
-          "zh": "异常与结果契约：检查无人脸、多脸、坏图、低清、遮挡及阈值边界，输出含分数、阈值、原因码及人工复核状态的 JSON；区分上传层拦截与连接器处理，避免把拦截结果计作功能通过。",
-          "en": "Exception handling and result contracts: checked no-face, multiple-face, damaged-image, low-resolution, occlusion and threshold-edge scenarios. Returned JSON scores, thresholds, reason codes and review states, distinguishing upload rejection from connector-level processing."
-        },
-        {
-          "zh": "图像矢量化：为 Potrace / VTracer 封装 FastAPI 本地接口，完成 99 组实验（36 组黑白、60 组彩色、3 组混合）；结合嵌入位图、路径数量、颜色误差及人工视觉复核评估可编辑性，建议简单黑白线稿优先，记录复杂彩图的路径碎片问题。",
-          "en": "Image vectorisation: wrapped Potrace/VTracer in a local FastAPI service and ran 99 experiments: 36 monochrome, 60 colour and three hybrid. Evaluated embedded bitmaps, path counts, colour error and visual quality; recommended simple monochrome line art and documented fragmentation in complex colour images."
-        },
-        {
-          "zh": "工具调研与工作流：按官方资料更新 20 款海外大模型对比表；评估飞书 CLI 9 个模块，验证 Markdown 导入、多维表格与日历／任务流程，排查 Scope 授权和 User/Bot 身份问题，形成可复用操作指南。",
-          "en": "Research and workflows: updated an official-source comparison of 20 AI models. Evaluated nine Lark CLI modules, tested Markdown import, Bitable and calendar/task flows, resolved scope and user/bot identity issues and wrote reusable operating guides."
-        },
-        {
-          "zh": "客户需求分析：参与 Golden Travel 实地调研，梳理护照／GeBIZ 标书信息提取、项目截止提醒及行程规划；将信息提取与截止提醒列为优先方向，记录敏感资料处理限制并输出实施建议。",
-          "en": "Customer discovery: joined field research with Golden Travel, covering passport/GeBIZ tender extraction, deadline reminders and itinerary planning. Prioritised extraction and deadline reminders, recorded sensitive-data constraints and prepared implementation recommendations."
+          "heading": {
+            "zh": "模型选型、工作台测试与需求调研",
+            "en": "Model selection, workbench testing and user research"
+          },
+          "bullets": [
+            {
+              "zh": "为 AI 工作台整理了 20 款海外大模型的对比表，评估飞书 CLI 的 9 个模块。实测文档导入、多维表格更新、日历和任务操作后，把用户与机器人身份的区别、所需权限和排查步骤写给团队。",
+              "en": "I compared 20 international language models for the workbench and assessed nine Lark CLI modules. After testing document imports, Bitable updates, calendar and task operations, I documented user and bot identities, permissions and troubleshooting steps for the team."
+            },
+            {
+              "zh": "AI 工作台调研与测试：通过 Google、Kaggle 和 GitHub 查找公开资料与实现，比较可用方案；参与工作台组件开发，使用 PyCharm 和 Codex 辅助测试。",
+              "en": "AI workbench research and testing: compared public approaches and implementations found through Google, Kaggle and GitHub, contributed to workbench components, and used PyCharm and Codex to support testing."
+            },
+            {
+              "zh": "客户需求分析：参与 Golden Travel 实地调研，梳理护照／GeBIZ 标书信息提取、项目截止提醒及行程规划；将信息提取与截止提醒列为优先方向，记录敏感资料处理限制并输出实施建议。",
+              "en": "Customer discovery: joined field research with Golden Travel, covering passport/GeBIZ tender extraction, deadline reminders and itinerary planning. Prioritised extraction and deadline reminders, recorded sensitive-data constraints and prepared implementation recommendations."
+            }
+          ]
         }
       ]
     },
@@ -544,30 +604,34 @@ const DATA = {
       "logo": "sg-navi.webp",
       "kind": "capstone",
       "title": { "zh": "SG-Navi", "en": "SG-Navi" },
-      "category": { "zh": "本科毕业项目 / 跨学科协作", "en": "Capstone / Cross-disciplinary collaboration" },
-      "role": { "zh": "开发团队产品负责人｜RAG、官方来源与技术验收", "en": "Product Owner for the development team · RAG, official sources and technical acceptance" },
+      "category": {"zh":"毕业项目 / RAG 知识库","en":"Capstone / RAG"},
+      "role": {"zh":"开发团队产品负责人 · 检索、共享 API 与联调","en":"Development team Product Owner · Retrieval, shared APIs and integration"},
       "teamSize": 6,
       "period": ["2026-09", "2026-12"],
-      "result": { "zh": "英语租房押金与消费投诉 · 两条公开原型流程", "en": "English rental deposit and consumer complaint journeys" },
+      "result": {"zh":"新加坡纠纷指引 · 5 个官方来源","en":"Deposit and consumer disputes · 5 official sources"},
       "problem": {
-        "zh": "帮助用户为新加坡租房押金或消费投诉问题整理事实、补齐信息，并查阅相关官方来源。",
-        "en": "Help users in Singapore organise facts, identify missing information and find official sources when preparing a rental deposit or consumer complaint enquiry."
+        "zh": "在新加坡，房东迟迟不退押金，或商家拒绝退款，下一步该找谁？我们做了两条英文查询流程，让用户核对自己的情况，再顺着指引查到官方原文。",
+        "en": "Who can help when a landlord withholds a deposit or a shop refuses a refund in Singapore? We built two English-language flows where users can confirm their circumstances and check the official source behind each suggestion."
       },
       "contribution": {
-        "zh": "6 人跨学科团队由 3 名开发成员和 3 名商科成员组成。我担任开发团队产品负责人，负责检索增强生成（RAG）、官方来源整理、共享接口契约与联调技术验收。金融报价等分析由商科成员负责。",
-        "en": "The six-person team had three development members and three business members. As Product Owner for the development team, I handled retrieval-augmented generation (RAG), official sources, shared interface contracts and integration acceptance. The business members handled financial analyses, including quotations."
+        "zh": "团队有 3 名开发成员和 3 名商科成员。我担任开发团队产品负责人，负责 RAG 检索、共享 API 设计和技术验收。商科同学负责金融报价等分析。",
+        "en": "I was Product Owner for the three developers on our six-person team. I led retrieval, shared API design and integration testing. Three business students handled financial analysis, including quotations."
       },
       "bullets": [
         {
-          "zh": "与前后端开发成员协调，将问题输入、事实确认、缺失信息追问和官方来源查看串成可验收的用户流程。",
-          "en": "Worked with frontend and backend teammates to define an acceptance flow from intake and fact confirmation to follow-up questions and official source excerpts."
+          "zh": "我把 5 个官方来源整理成 26 条段落映射。用 Python 按主题和词项重合度排序，再结合用户确认的事实筛选段落，供用户逐条核对。",
+          "en": "I mapped 26 passages from five official sources. My Python retriever ranks passages by topic and term overlap and checks them against confirmed facts before showing the excerpts."
         },
         {
-          "zh": "负责官方资料与检索模块，支持按所选指引显示对应来源摘录，方便用户核对出处。",
-          "en": "Owned source curation and retrieval so that users can inspect the official excerpt tied to a selected guidance item."
+          "zh": "新增 55 项检索测试，检查搜到无关段落、找不到匹配内容或来源发生变化时，系统会如何处理。",
+          "en": "I added 55 retrieval tests for irrelevant results, missing matches and source changes."
+        },
+        {
+          "zh": "和前后端同学一起约定输入、追问、事实确认和引用展示的接口。我审核了代码改动，组织联调，并把 Flask 服务部署到 Render。",
+          "en": "I agreed on APIs for intake, follow-up questions, confirmation and citations with frontend and backend teammates. I reviewed pull requests, coordinated integration tests and deployed Flask on Render."
         }
       ],
-      "stack": ["Python", "Flask", "JavaScript", "RAG", "PostgreSQL", "GitHub Pages", "Render"],
+      "stack": ["Python", "Flask", "RAG", "PostgreSQL", "JavaScript", "GitHub Pages", "Render"],
       "evidence": [
         {
           "src": "assets/evidence/sg-navi-mobile-intake.jpg",
@@ -600,8 +664,8 @@ const DATA = {
         "en": "The flow asks users to confirm facts before showing preparation steps, support channels and official sources. The prototype does not assess legal eligibility or file cases."
       },
       "validation": {
-        "zh": "项目仓库记录：2026 年 11 月 6 日验收覆盖两条已发布的浏览器流程；固定路由样例 39/40 通过，仍保留一项已知未命中记录。",
-        "en": "The repository records acceptance of two published browser journeys on 6 November 2026. The fixed routing suite passed 39 of 40 cases, with the known miss documented."
+        "zh": "两条流程的 10 项 API 检查和 18 个浏览器验收步骤全部通过。另一次固定样例测试中，40 条问题有 39 条分到了正确类别。带连字符的 estate-agent 未被识别，团队保留了这条失败记录和手动修正的演示。",
+        "en": "All 10 API checks and 18 browser acceptance steps passed across both flows. A separate routing test classified 39 of 40 cases correctly. The team kept the missed “estate-agent” case in the report and demonstrated manual correction."
       },
       "boundary": {
         "zh": "跨学科团队原型。页面和测试结果属于团队交付；公开演示仅用于资料研究与准备。",
@@ -610,6 +674,7 @@ const DATA = {
       "links": [
         { "kind": "demo", "label": { "zh": "在线演示", "en": "Live demo" }, "url": "https://chu-junjie.github.io/SG-Navi/" },
         { "label": { "zh": "GitHub", "en": "GitHub" }, "url": "https://github.com/Chu-Junjie/SG-Navi" },
+        {"label":{"zh":"检索设计","en":"Retrieval design"},"url":"https://github.com/Chu-Junjie/SG-Navi/blob/main/rag/TASK13.md"},
         { "label": { "zh": "联调验收记录", "en": "Integration acceptance" }, "url": "https://github.com/Chu-Junjie/SG-Navi/blob/main/docs/task15-acceptance.md" }
       ]
     },
@@ -886,8 +951,8 @@ const DATA = {
           "en": "Contributed to 19 team experiments, developed/debugged ResNet and ConvNeXt training and Optuna search code, and compared resolution, augmentation and training settings. The team selected ConvNeXt-Small at 320×320."
         },
         {
-          "zh": "参与 4× TTA、五折集成与 logit 融合；团队公开榜排名 48/810，Log Loss 从 2.5453 降至 1.0136，降低约 60%。",
-          "en": "Participated in 4× TTA, five-fold ensembles and logit blending. The team placed 48/810 on the public leaderboard and reduced log loss from 2.5453 to 1.0136, approximately 60%."
+          "zh": "参与 4× TTA、五折集成与 logit 融合；团队公开榜排名 48/810，Log Loss 从 2.5453 降至 1.0136，降低 60.2%。",
+          "en": "Participated in 4× TTA, five-fold ensembles and logit blending. The team placed 48/810 on the public leaderboard and reduced log loss from 2.5453 to 1.0136, a 60.2% decrease."
         }
       ],
       "id": "wildlife",
@@ -900,24 +965,24 @@ const DATA = {
         "en": "Fixing validation before optimising the model."
       },
       "problem": {
-        "zh": "对 8 类、16,488 张野生动物图像进行分类，并评估跨站点表现。",
-        "en": "Classify 16,488 wildlife images across eight classes and evaluate performance across sites."
+        "zh": "如果训练集和验证集里有同一站点的照片，模型可能只记住了背景。我们想知道，换到从没见过的拍摄地点，它还能认出动物吗？",
+        "en": "Random splits can put the same camera sites in training and validation. Could the model recognise wildlife at an entirely new site, without relying on familiar backgrounds?"
       },
       "contribution": {
-        "zh": "承担数据加载、EDA、预处理与基础训练，参与团队 19 组实验，开发与调试 ResNet / ConvNeXt 训练及 Optuna 搜索代码，并参与 TTA、集成与融合。",
-        "en": "Handled data loading, EDA, preprocessing and baseline training. Contributed to 19 team experiments, developed/debugged ResNet/ConvNeXt training and Optuna search code, and participated in TTA, ensembles and blending."
+        "zh": "我处理了 8 类共 16,488 张图像，按拍摄站点划分数据，确保训练与验证站点没有重叠。我还编写了 ResNet、ConvNeXt 训练和 Optuna 调参代码，参与五人团队的 19 组实验。",
+        "en": "I processed 16,488 images across eight classes and split the data by site, with no sites shared between training and validation. I wrote ResNet and ConvNeXt training code and Optuna tuning scripts for our five-person team’s 19 experiments."
       },
       "result": {
-        "zh": "公开练习榜记录 48/810 · Log Loss 1.0136",
-        "en": "Public practice leaderboard record 48/810 · Log loss 1.0136"
+        "zh": "练习榜 48/810 · Log Loss 降 60.2%",
+        "en": "48/810 on the practice leaderboard · 60.2% lower log loss"
       },
       "decision": {
         "zh": "定位随机划分造成的地理站点数据泄漏，改用 Stratified Group K-Fold 按站点分组，实现训练与验证站点零重叠。",
         "en": "Identified geographic site leakage in random splits and adopted Stratified Group K-Fold, with no site overlap between training and validation."
       },
       "validation": {
-        "zh": "公开榜单截图显示 ChuJunjie 位列第 48 名，Log Loss 为 1.0136；末页截图显示第 810 名。相对初始 Log Loss 2.5453 降低约 60%。可通过原始截图、官方赛事页面、公开榜单与实验 Notebook 复核。",
-        "en": "The public-leaderboard screenshots show ChuJunjie ranked 48 with log loss 1.0136 and a last ranked entry of 810, approximately 60% below the initial loss of 2.5453. Original screenshots, the official challenge, public leaderboard and experiment notebook support review."
+        "zh": "团队最终选用 ConvNeXt-Small，Log Loss 从 2.5453 降至 1.0136，降低 60.2%。收录的公开练习榜截图中，账号 ChuJunjie 排名第 48，末页名次为 810。项目链接中可查看实验记录和练习榜。",
+        "en": "With ConvNeXt-Small, the team reduced log loss from 2.5453 to 1.0136, a 60.2% decrease. The archived practice leaderboard shows ChuJunjie at 48 and the last entry at 810. The notebook and leaderboard links document the experiment and ranking."
       },
       "links": [
         {
@@ -1481,40 +1546,76 @@ const DATA = {
       "issuer": { "zh": "BIMAGE · 2023", "en": "BIMAGE · 2023" }
     }
   ],
+  "description": {"zh":"褚俊杰的 AI 应用开发作品集。查看 Basilos 人脸校验工具、SG-Navi 检索设计、野生动物图像分类与 Android 项目，以及完整的工作经历和团队分工。","en":"Junjie Chu’s AI application portfolio, including offline face matching at Basilos, SG-Navi retrieval, wildlife classification, Android projects and work experience."},
   "profileLead": {
-    "zh": "褚俊杰 | CHU JUNJIE",
-    "en": "褚俊杰 | CHU JUNJIE"
+    "zh": "AI 应用开发工程师",
+    "en": "AI Application Developer"
   },
   "summary": {
-    "zh": "我专注于软件开发与 AI 应用，具备从需求拆解到实现与验证的项目经验。JCU 信息技术专业，GPA 5.85/7.00（系内前 5%）。",
-    "en": "I focus on software development and applied AI, with experience taking projects from requirements through implementation and testing. I studied Information Technology at JCU (GPA 5.85/7.00, top 5% in my department)."
+    "zh": "我是褚俊杰，主要用 Python 开发检索服务和图像处理工具。",
+    "en": "I’m Junjie Chu. I build Python services for document retrieval and image processing."
   },
   "basilosSummary": {
-    "zh": "在 Basilos（Tyrion.ai）实习期间，我为 AI 工作台独立调研并评估 5 种人脸比对方案，随后用 Python 和 ONNX Runtime 实现人脸一致性连接器，并整理 54 项测试记录，覆盖身份比对和异常场景。",
-    "en": "During my internship at Basilos (Tyrion.ai), I independently researched and evaluated five face-matching approaches for the AI workbench. I then built a face-consistency connector with Python and ONNX Runtime and documented 54 tests covering identity comparisons and edge cases."
+    "zh": "在 Basilos 实习时，我给服装设计师做了一个验图工具。它在本地比对 AI 生成图和参考图中的人脸，遇到多人同框、没检测到人脸或结果拿不准的情况，就标出来交给设计师复核。",
+    "en": "At Basilos, designers checked every AI-generated fashion image against a reference photo. I built an offline tool that flags missing or multiple faces and borderline matches for review."
   },
   "profileDetails": {
-    "zh": "我独立开发了 ScamWise Campus Android 应用，编写 102 项自动化测试，覆盖训练判分、数据保存和界面流程。在 6 人跨学科毕业项目 SG-Navi 中，我担任开发团队产品负责人，负责 RAG、共享接口契约与联调验收。",
-    "en": "I built ScamWise Campus as a solo Android developer and wrote 102 automated tests covering training scores, data persistence and UI flows. On the six-person SG-Navi capstone, I served as Product Owner for the development team and owned RAG, shared API contracts and integration acceptance."
+    "zh": "「房东没退押金，我能找谁？」这是我们做 SG-Navi 时想回答的问题之一。我在六人团队里负责检索和接口联调，让用户能从每条指引查到对应的官方原文。",
+    "en": "I led retrieval and API integration on SG-Navi, a six-person capstone. A tenant asking about an unreturned deposit can confirm the facts, see whom to contact and read the official passages behind each suggestion."
   },
   "profileFocus": {
-    "zh": "Python · Kotlin · C++ · 深度学习 · 自动化测试 · Scrum",
-    "en": "Python · Kotlin · C++ · Deep learning · Automated testing · Scrum"
+    "zh": "JCU 新加坡 · 信息技术本科 · GPA 5.85/7.00 · 系内前 5%",
+    "en": "JCU Singapore · Information Technology · GPA 5.85/7.00 · Top 5% in my department"
   },
   "personal": {
-    "iterations": 600000,
-    "salt": "tcsJoVnUwdmCz3E90z/jTQ==",
-    "iv": "7xZD9FRXt0yT5Toz",
-    "ciphertext": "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"
-  },
-  "hero": {
-    "zh": "个人简介",
-    "en": "Professional profile"
+    "mbti": "ISFJ",
+    "paragraphs": [
+      {
+        "zh": "我以前总想把手头的东西再改好一点，才拿给队友看。现在第一版能跑了，我就会找队友一起试试。两个人对着同一个页面，常常一下就能看出哪里没说清楚。",
+        "en": "I used to spend a little too long polishing things before showing them to teammates. Now I like to sit down with someone as soon as the first version runs. It’s much easier to spot a misunderstanding when we’re looking at the same screen."
+      },
+      {
+        "project": "smartseat",
+        "zh": "做 SmartSeat 时，选座页面上的座位偏了一截。我和负责后端的同学一起查，才发现我们说的「原点」根本不在同一个地方。后来做登录功能时遇到了问题，我们就轮流写代码，一个人写，另一个人帮忙看。",
+        "en": "On SmartSeat, the seats were showing up in the wrong place. A backend teammate and I traced it to something simple. We’d each picked a different spot for the origin of the seating chart. When we got stuck on login, we took turns writing code and checking each other’s work."
+      },
+      {
+        "project": "sg-navi",
+        "zh": "我挺喜欢这种一起找原因的过程。验收 SG-Navi 时，有个问题里写了「estate-agent」，多了个连字符，系统就没认出来。我们留下了这条测试记录，也记下了用户怎么在页面上手动改正。",
+        "en": "I like figuring things out together. When we tested SG-Navi, a hyphen in “estate-agent” was enough to throw off the routing. We kept the missed case in our results and documented how someone could correct it on screen."
+      }
+    ],
+    "projects": [
+      {
+        "title": {
+          "zh": "JJTrip",
+          "en": "JJTrip"
+        },
+        "body": {
+          "zh": "给家人做的旅行计划。把想去的地方标在地图上，按天排路线，跨城也能接着规划。",
+          "en": "I made this for family trips. We can save places on a map, plan each day and carry the itinerary across cities."
+        },
+        "url": "https://jjtrip-junjie.onrender.com/",
+        "repo": "https://github.com/Chu-Junjie/JJTrip"
+      },
+      {
+        "title": {
+          "zh": "高考上岸地图",
+          "en": "Gaokao Quest"
+        },
+        "body": {
+          "zh": "给妹妹做的备考工具。遇到不会的题，可以按题型找数学和英语解题步骤，顺手记下自己卡在哪里。",
+          "en": "I built this for my younger sister. She can look up maths and English problems by type, follow the steps and note where she got stuck."
+        },
+        "url": "https://gaokao-quest-junjie.onrender.com/",
+        "repo": "https://github.com/Chu-Junjie/gaokao_quest"
+      }
+    ]
   },
   "featured": [
     "sg-navi",
-    "scamwise",
     "wildlife",
+    "scamwise",
     "recommendation",
     "smartseat"
   ]
